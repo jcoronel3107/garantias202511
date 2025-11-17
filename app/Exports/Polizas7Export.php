@@ -16,19 +16,22 @@ class Polizas7Export implements FromCollection, WithHeadings,ShouldAutoSize
     public function headings(): array
     {
         return [
+            'Id_Poliza',
             'Codigo_Poliza',
             'Valor_Poliza',
             'Tipo_Poliza',
             'Vigencia_Desde',
             'Plazo',
-            'aseguradora_id',
+            'Observaciones',
             'Aseguradora',
-            'contrato_id',
-            'Contrato',
+            'Afianzado',
+            'Codigo_Contrato',
+            'Nombre_Contrato',
+            'Administrador',
             'Estado',
             'Renovacion',
-            'Fecha_Cierre',
-            'created_at'
+            'Vigecia_Hasta',
+            'Dias_Restantes',
         ];
     }
 
@@ -37,17 +40,20 @@ class Polizas7Export implements FromCollection, WithHeadings,ShouldAutoSize
         $polizas = DB::table('polizas')
         ->join('aseguradoras', 'aseguradora_id', '=', 'aseguradoras.id')
         ->join('contratos','contrato_id','=','contratos.id')
-        ->select('Codigo_Poliza',
-                 'Valor_Poliza',
-                 'Tipo_Poliza',
-                 'Vigencia_Desde',
-                 'Plazo',
-                 'adddate(Vigencia_Desde, Plazo) as VIGENCIA_HASTA',
-                 'DATEDIFF(adddate(Vigencia_Desde, Plazo), CURDATE()) as DIAS_RESTANTES',
-                 'aseguradora_id','aseguradoras.Razon_Social as Razon_Social','contrato_id','contratos.Codigo_Contrato as Codigo_Contrato','Estado','Renovacion','Fecha_Cierre','polizas.created_at')
-        ->where('Tipo_Poliza', '=','Fiel Cumplimiento')
-        ->where('Estado', '=','1')
-        ->havingRaw(DIAS_RESTANTES <= ? and DIAS_RESTANTES >= ?",[15,0])
+        ->join('afianzados','afianzado_id','=','afianzados.id')
+        ->select('polizas.id','Codigo_Poliza','Valor_Poliza','Tipo_Poliza','Vigencia_Desde','Plazo',
+                 'polizas.observaciones',
+                 'aseguradoras.Razon_Social as Razon_Social',
+                 'afianzados.afianzado',
+                 'contratos.Codigo_Contrato',
+                 'contratos.Nombre_Contrato',
+                 'contratos.administrador',
+                 'polizas.Estado','Renovacion',
+                 DB::raw('adddate(polizas.Vigencia_Desde, polizas.Plazo) as Vigecia_Hasta'),
+                 DB::raw('DATEDIFF(adddate(polizas.Vigencia_Desde, polizas.Plazo), CURDATE()) as Dias_Restantes')
+                )
+        ->where('polizas.Estado','=','1')
+        ->havingRaw('DATEDIFF(adddate(Vigencia_Desde, Plazo), CURDATE()) <= ? and DATEDIFF(adddate(Vigencia_Desde, Plazo), CURDATE()) >=?',[15,0] )
         ->get();
         return $polizas;
     }

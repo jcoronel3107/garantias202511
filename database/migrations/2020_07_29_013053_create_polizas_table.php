@@ -26,6 +26,7 @@ class CreatePolizasTable extends Migration
             $table->string('Estado',3);
             $table->string('Renovacion',3)->nullable()->default(0);
             $table->date('Fecha_Cierre')->nullable()->default(null);
+            $table->string('observaciones',500)->nullable()->default("Sin Observaciones");
             $table->timestamps();
             $table->foreign('aseguradora_id')->references('id')->on('aseguradoras')
             ->constrained()

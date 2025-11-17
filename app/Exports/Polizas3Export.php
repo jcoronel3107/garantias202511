@@ -22,6 +22,7 @@ class Polizas3Export implements FromCollection, WithHeadings,ShouldAutoSize
             'Tipo_Poliza',
             'Vigencia_Desde',
             'Plazo',
+            'Observaciones',
             'aseguradora_id',
             'Aseguradora',
             'contrato_id',
@@ -38,7 +39,7 @@ class Polizas3Export implements FromCollection, WithHeadings,ShouldAutoSize
         $polizas = DB::table('polizas')
         ->join('aseguradoras', 'aseguradora_id', '=', 'aseguradoras.id')
         ->join('contratos','contrato_id','=','contratos.id')
-        ->select('Codigo_Poliza', 'Valor_Poliza','Tipo_Poliza','Vigencia_Desde','Plazo','aseguradora_id','aseguradoras.Razon_Social as Razon_Social','contrato_id','contratos.Codigo_Contrato as Codigo_Contrato','Estado','Renovacion','Fecha_Cierre','polizas.created_at')
+        ->select('Codigo_Poliza', 'Valor_Poliza','Tipo_Poliza','Vigencia_Desde','Plazo','polizas.Observaciones','aseguradora_id','aseguradoras.Razon_Social as Razon_Social','contrato_id','contratos.Codigo_Contrato as Codigo_Contrato','contratos.Estado','Renovacion','Fecha_Cierre','polizas.created_at')
         ->get();
         return $polizas;
     }
