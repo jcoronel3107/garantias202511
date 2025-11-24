@@ -69,6 +69,15 @@
 					</div>
 				</div>
 
+				<div class="form-row">
+					<div class="form-group input-group align-items-left col-md-4">
+						<div class="custom-control custom-radio">
+							<input type="radio" class="custom-control-input" id="customCheck10" name="consulta" value="10">
+							<label class="custom-control-label" for="customCheck10">Cuenta Polizas x contratos</label>
+						</div>
+					</div>
+				</div>
+
 		    </div>
 				<hr style="border:2px;">
 		</form>
@@ -106,6 +115,9 @@
 	           	if ($(this).val() == "9") {
 	           		 window.location="/consult/polizas9/"
 	           		};
+				if ($(this).val() == "10") {
+	           		window.location="/consult/polizas10/"
+	           	};
 
 	    		});
 

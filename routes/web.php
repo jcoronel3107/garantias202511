@@ -42,6 +42,7 @@ Route::get('consult/polizas6/',    'ConsultaController@polizasxafianzado');
 Route::get('consult/polizas7/',  	 'ConsultaController@polizasxv15_reg');
 Route::get('consult/polizas8/',    'ConsultaController@polizasxv30_reg');
 Route::get('consult/polizas9/',    'ConsultaController@polizasxcontrato');
+Route::get('consult/polizas10/',   'ConsultaController@cuentapolizasxcontrato');
 Route::post('polizas/import/',		 'PolizaController@importacion');
 Route::post('afianzados/import/',	 'AfianzadoController@importacion');
 Route::get('afianzados/importar',	 'AfianzadoController@importar');

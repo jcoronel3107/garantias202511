@@ -239,4 +239,29 @@ class ConsultaController extends Controller
                 ->paginate(10);
         return view( "consultas.polizasxcontrato", compact( "polizas","query" ) );
     }
+
+    public function cuentapolizasxcontrato(Request $request)
+    {
+        $query = trim($request->get('searchText'));
+        $polizas = DB::table('contratos')
+                ->join('polizas','contrato_id','=','contratos.id')
+                ->join('afianzados','afianzado_id','=','afianzados.id')
+                ->select(DB::raw('count(Codigo_Contrato) as cant_Polizas'),
+                            'Codigo_Contrato',
+                            'Nombre_Contrato', 
+                            'administrador' ,
+                            'polizas.Codigo_Poliza' ,
+                            'polizas.Estado' ,
+                            'polizas.Tipo_Poliza',
+                            'Afianzado_id', 
+                            'afianzados.afianzado',
+                 
+                )
+                ->groupBy('contratos.codigo_Contrato',
+                'contratos.Nombre_Contrato','contratos.administrador','polizas.Codigo_Poliza',
+                'polizas.Estado','polizas.Tipo_Poliza','contratos.afianzado_id','afianzados.afianzado')
+                ->paginate(30);
+                
+        return view( "consultas.cuentapolizasxcontrato", compact( "polizas","query" ) );
+    }
 }
