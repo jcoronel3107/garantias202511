@@ -71,6 +71,7 @@ Route::get('polizas6/export6/{id}',      'PolizaController@export6');
 Route::get('polizas7/export7/',      'PolizaController@export7');
 Route::get('polizas8/export8/',      'PolizaController@export8');
 Route::get('polizas9/export9/{id}',      'PolizaController@export9');
+Route::get('polizas10/export10/{id}',      'PolizaController@export10');
 Route::get('contratos/grafic/',      'ContratoController@grafica');
 
 Route::get('polizas/{id}',           'PolizaController@BuscarPoliza')->name('poliza.buscar');

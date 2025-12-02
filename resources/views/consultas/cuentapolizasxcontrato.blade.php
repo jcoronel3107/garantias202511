@@ -28,11 +28,11 @@
 			</div>
 		</form>
 		<table name="resultados" id="resultados" class="table table-hover table-responsive table_condensed">
-			<li>Cant de Polizas por codigo </li>
+			<li>Cant de Polizas registradas por Contrato </li>
 			<thead>
 				<tr class="table-primary">
 					
-					{{--<td>Cant_polizas</td>--}}
+					<td>Cant_polizas</td>
 					<td>codigo Contrato</td>
 					<td>NombreContrato</td>
 					<td>Administrador</td>
@@ -47,9 +47,9 @@
 				
 				@foreach($polizas as $poliza)
 				
-				{{$poliza->Codigo_Poliza}}=>
+				
 				<tr>
-					<!<td>{{$poliza->cant_Polizas}}</td>
+					<td>{{$poliza->cant_Polizas}}</td>
 					<td>{{$poliza->Codigo_Poliza}}</td>
 					<td>USD${{$poliza->Nombre_Contrato}}</td>
 					<td>{{$poliza->administrador}}</td>

@@ -38,10 +38,33 @@ class PolizasExport implements FromCollection, WithHeadings,ShouldAutoSize
         $polizas = DB::table('polizas')
         ->join('aseguradoras', 'aseguradora_id', '=', 'aseguradoras.id')
         ->join('contratos','contrato_id','=','contratos.id')
-        ->select('Codigo_Poliza', 'Valor_Poliza','Tipo_Poliza','Vigencia_Desde','Plazo','observaciones','aseguradoras.Razon_Social as Razon_Social','contratos.Codigo_Contrato as Codigo_Contrato','contratos.Nombre_Contrato as Denominacion_Contrato','polizas.Estado','Renovacion','polizas.created_at')
+        ->join('afianzados','afianzado_id','=','afianzados.id')
+        ->select(
+            'Codigo_Poliza',
+            'Valor_Poliza',
+            'Tipo_Poliza',
+            'Vigencia_Desde',
+            'Plazo',
+            'contratos.observaciones',
+            'aseguradoras.Razon_Social as Razon_Social',
+            'contratos.Codigo_Contrato as Codigo_Contrato',
+            'contratos.Nombre_Contrato as Denominacion_Contrato',
+            'polizas.Estado','Renovacion',
+            'polizas.created_at',
+             DB::raw('count(polizas.id) as cant_Polizas'),)
         ->where('polizas.Estado', '=','1')
-        ->get();
         
+            ->groupBy('_Poliza',
+                        'Vigencia_Desde',
+                        'Plazo',
+                        'contratos.observaciones',
+                        'aseguradoras.Razon_Social as Razon_Social',
+                        'contratos.Codigo_Contrato as Codigo_Contrato',
+                        'contratos.Nombre_Contrato as Denominacion_Contrato',
+                        'polizas.Estado','Renovacion',
+                        'polizas.created_at')
+        ->get();
+        /*echo $polizas;*/
         return $polizas;
     }
 }

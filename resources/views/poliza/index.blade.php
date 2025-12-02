@@ -12,7 +12,7 @@
 		<ul class="nav justify-content-end">
 		  <li class="nav-item">
 		      <a class="btn btn-outline-danger" href="poliza/create">Nuevo</a>
-		      <a class="btn btn-outline-success" href="polizas/export/">Exporta Excel</a>
+		      <!--<a class="btn btn-outline-success" href="polizas/export/">Exporta Excel</a> --!>
 		      <a class="btn btn-outline-success" href="polizas/grafic/">Grafica</a>
 		    </li>
 		</ul>
@@ -22,11 +22,11 @@
 			<thead>
 				<tr class="table-primary">
 					<td>Opciones</td>
-					
+					<td>Cant_Polizas</td>
 					<td>Codigo_Poliza</td>
 					<td>Valor_Poliza</td>
 					<td>Tipo_Poliza</td>
-					<td>Vigencia_Desde</td>
+					 <td>Vigencia_Desde</td> 
 					<td>Plazo</td>
 					<td>Observaciones</td>
 					<td>Aseguradora</td>
@@ -43,25 +43,20 @@
 				@foreach($polizas as $poliza)
 				<tr>
 					<td>
-						<a class="btn btn-outline-danger " href="{{route('poliza.edit',$poliza->id)}}" role="button"><i class="far fa-edit"></i></a>
+						<a class="btn btn-outline-danger "  role="button"><i class="far fa-edit"></i></a>
 
-						<a class="btn btn-outline-danger" href="poliza/notificar/{{$poliza->id}}" role="button"><i class="fa fa-paper-plane" aria-hidden="true"></i></a>
+						<a class="btn btn-outline-danger"  role="button"><i class="fa fa-paper-plane" aria-hidden="true"></i></a>-
 					</td>
-					
+					<td>{{$poliza->cant_Polizas}}</td>
 					<td>{{$poliza->Codigo_Poliza}}</td>
 					<td>USD${{$poliza->Valor_Poliza}}</td>
 					<td>{{$poliza->Tipo_Poliza}}</td>
-					<td>{{$poliza->Vigencia_Desde}}</td>
-					<td>{{$poliza->Plazo}}</td>
-					<td>{{$poliza->observaciones}}</td>
-					<td>{{$poliza->Razon_Social}}</td>
-					<td>{{$poliza->afianzado}}</td>
 					<td>{{$poliza->Codigo_Contrato}}</td>
 					<td>{{$poliza->Nombre_Contrato}}</td>
-					<td>{{$poliza->Estado}}</td>
-					<td>{{$poliza->Renovacion}}</td>
-					<td>{{$poliza->Vigecia_Hasta}}</td>
-					<td>{{$poliza->Dias_Restantes}}</td>
+					<td>{{$poliza->administrador}}</td>
+					<td>{{$poliza->afianzado}}</td>
+					<td>{{$poliza->Razon_Social}}</td>
+					
 					
 				</tr>
 				@endforeach
@@ -70,7 +65,7 @@
 			<tfoot>
 				<tr class="table-primary">
 					<td>Opciones</td>
-					
+					<td>Cant_Polizas</td>
 					<td>Codigo_Poliza</td>
 					<td>Valor_Poliza</td>
 					<td>Tipo_Poliza</td>

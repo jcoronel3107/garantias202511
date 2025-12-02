@@ -44,27 +44,37 @@ class PolizaController extends Controller
         if($request)
         {
             $query = trim($request->get('searchText'));
-            
 
             $polizas = DB::table('polizas')
-                ->join('aseguradoras', 'aseguradora_id', '=', 'aseguradoras.id')
-                ->join('contratos','contrato_id','=','contratos.id')
-                ->join('afianzados','afianzado_id','=','afianzados.id')
-                ->select('polizas.id','Codigo_Poliza','Valor_Poliza','Tipo_Poliza','Vigencia_Desde','Plazo','polizas.observaciones',
-                 'aseguradoras.Razon_Social as Razon_Social',
-                 'afianzados.afianzado',
-                 'contratos.Codigo_Contrato',
+                ->join('aseguradoras', 'polizas.aseguradora_id', '=', 'aseguradoras.id')
+                ->join('contratos','polizas.contrato_id','=','contratos.id')
+                ->join('afianzados','contratos.afianzado_id','=','afianzados.id')
+                ->select(DB::raw('count(polizas.id) as cant_Polizas'),
+                'polizas.Codigo_Poliza' ,
+                'polizas.Valor_Poliza',
+                'polizas.Tipo_Poliza',
+                'contratos.Codigo_Contrato',
                  'contratos.Nombre_Contrato',
                  'contratos.administrador',
-                 'polizas.Estado','Renovacion',
-                 DB::raw('adddate(Vigencia_Desde, Plazo) as Vigecia_Hasta'),
-                 DB::raw('DATEDIFF(adddate(Vigencia_Desde, Plazo), CURDATE()) as Dias_Restantes'))
+                 'afianzados.afianzado',
+             	 'aseguradoras.Razon_Social'
+                 )
                 ->where("administrador",'LIKE','%'.$query.'%')
                 ->where('polizas.Estado', '=','1')
+                ->groupBy(
+                    'polizas.Codigo_Poliza',
+                    'polizas.Valor_Poliza',
+                    'polizas.Tipo_Poliza',
+                    'contratos.Codigo_Contrato',
+                    'contratos.Nombre_Contrato',
+                    'contratos.administrador',
+                    'afianzados.afianzado',
+                    'aseguradoras.Razon_Social',)
                 ->OrderBy('Codigo_Poliza','desc')
-                ->paginate(10);
+                ->paginate(30);
             return view( "/poliza.index", compact( "polizas","query" ) );
         }
+        
     }
 
     /**
@@ -231,6 +241,12 @@ class PolizaController extends Controller
     {
         return Excel::download(new Polizas9Export($query), 'polizasxcontrato.xlsx');
     }
+
+    public function export10($query)
+    {
+        return Excel::download(new Polizas10Export($query), 'cuentapolizasxcontrato.xlsx');
+    }
+
 
     public function importacion(Request $request)
     {
