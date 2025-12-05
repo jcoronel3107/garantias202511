@@ -6,7 +6,7 @@
 	@endsection
 
 	@section( "cuerpo" )
-		<h1 class="mt-5 shadow p-3 mb-5 bg-white rounded text-danger">Consulta Infor___mación de Polizas</h1>
+		<h1 class="mt-5 shadow p-3 mb-5 bg-white rounded text-danger">Consulta Información de Polizas</h1>
 		@include('poliza.messages')
 		
 		<ul class="nav justify-content-end">

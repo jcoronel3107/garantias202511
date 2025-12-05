@@ -11,7 +11,6 @@
 		  <li class="nav-item">
 		  	  <a class="btn btn-outline-primary" href="/consultas/">Regresar</a>
 		      <a class="btn btn-outline-success" href="/polizas10/export10/">Exporta Excel</a> 
-
 		    </li>
 		</ul>
 
