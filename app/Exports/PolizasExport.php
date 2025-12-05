@@ -45,26 +45,32 @@ class PolizasExport implements FromCollection, WithHeadings,ShouldAutoSize
             'Tipo_Poliza',
             'Vigencia_Desde',
             'Plazo',
-            'contratos.observaciones',
+            'contratos.Observaciones',
             'aseguradoras.Razon_Social as Razon_Social',
+            'aseguradoras.afianzado as Afianzado',
             'contratos.Codigo_Contrato as Codigo_Contrato',
             'contratos.Nombre_Contrato as Denominacion_Contrato',
-            'polizas.Estado','Renovacion',
+            'polizas.Estado',
+            'polizas.Renovacion',
             'polizas.created_at',
              DB::raw('count(polizas.id) as cant_Polizas'),)
         ->where('polizas.Estado', '=','1')
         
-            ->groupBy('_Poliza',
-                        'Vigencia_Desde',
-                        'Plazo',
-                        'contratos.observaciones',
-                        'aseguradoras.Razon_Social as Razon_Social',
-                        'contratos.Codigo_Contrato as Codigo_Contrato',
-                        'contratos.Nombre_Contrato as Denominacion_Contrato',
-                        'polizas.Estado','Renovacion',
-                        'polizas.created_at')
+            ->groupBy(
+            'Codigo_Poliza',
+            'Valor_Poliza',
+            'Tipo_Poliza',
+            'Vigencia_Desde',
+            'Plazo',
+            'contratos.Observaciones',
+            'aseguradoras.Razon_Social as Razon_Social',
+            'contratos.Codigo_Contrato as Codigo_Contrato',
+            'contratos.Nombre_Contrato as Denominacion_Contrato',
+            'polizas.Estado',
+            'polizas.Renovacion',
+            'polizas.created_at',)
         ->get();
-        /*echo $polizas;*/
+        echo $polizas;
         return $polizas;
     }
 }

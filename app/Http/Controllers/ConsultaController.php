@@ -255,7 +255,6 @@ class ConsultaController extends Controller
                             'polizas.Tipo_Poliza',
                             'Afianzado_id', 
                             'afianzados.afianzado',
-                 
                 )
                 ->groupBy('contratos.codigo_Contrato',
                 'contratos.Nombre_Contrato','contratos.administrador','polizas.Codigo_Poliza',

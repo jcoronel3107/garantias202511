@@ -16,6 +16,7 @@ use App\Exports\Polizas6Export;
 use App\Exports\Polizas7Export;
 use App\Exports\Polizas8Export;
 use App\Exports\Polizas9Export;
+use App\Exports\Polizas10Export;
 use App\Imports\PolizasImport;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -53,23 +54,32 @@ class PolizaController extends Controller
                 'polizas.Codigo_Poliza' ,
                 'polizas.Valor_Poliza',
                 'polizas.Tipo_Poliza',
+                'polizas.Vigencia_Desde',
+                'polizas.Plazo',
+                'contratos.observaciones', 
                 'contratos.Codigo_Contrato',
-                 'contratos.Nombre_Contrato',
-                 'contratos.administrador',
-                 'afianzados.afianzado',
-             	 'aseguradoras.Razon_Social'
-                 )
+                'contratos.Nombre_Contrato',
+                'contratos.administrador',
+                'afianzados.afianzado',
+             	'aseguradoras.Razon_Social',
+                'polizas.Estado',
+                'polizas.Renovacion'
+                )
                 ->where("administrador",'LIKE','%'.$query.'%')
-                ->where('polizas.Estado', '=','1')
                 ->groupBy(
-                    'polizas.Codigo_Poliza',
-                    'polizas.Valor_Poliza',
-                    'polizas.Tipo_Poliza',
-                    'contratos.Codigo_Contrato',
-                    'contratos.Nombre_Contrato',
-                    'contratos.administrador',
-                    'afianzados.afianzado',
-                    'aseguradoras.Razon_Social',)
+                    'polizas.Codigo_Poliza' ,
+                'polizas.Valor_Poliza',
+                'polizas.Tipo_Poliza',
+                'polizas.Vigencia_Desde',
+                'polizas.Plazo',
+                'contratos.observaciones',
+                'contratos.Codigo_Contrato',
+                'contratos.Nombre_Contrato',
+                'contratos.administrador',
+                'afianzados.afianzado',
+             	'aseguradoras.Razon_Social',
+                'polizas.Estado',
+                'polizas.Renovacion')
                 ->OrderBy('Codigo_Poliza','desc')
                 ->paginate(30);
             return view( "/poliza.index", compact( "polizas","query" ) );
@@ -242,9 +252,9 @@ class PolizaController extends Controller
         return Excel::download(new Polizas9Export($query), 'polizasxcontrato.xlsx');
     }
 
-    public function export10($query)
+    public function export10()
     {
-        return Excel::download(new Polizas10Export($query), 'cuentapolizasxcontrato.xlsx');
+        return Excel::download(new Polizas10Export, 'cant_polizasxcontrato.xlsx');
     }
 
 

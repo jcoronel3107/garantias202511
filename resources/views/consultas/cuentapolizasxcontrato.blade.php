@@ -10,7 +10,7 @@
 		<ul class="nav justify-content-end">
 		  <li class="nav-item">
 		  	  <a class="btn btn-outline-primary" href="/consultas/">Regresar</a>
-		     
+		      <a class="btn btn-outline-success" href="/polizas10/export10/">Exporta Excel</a> 
 
 		    </li>
 		</ul>
@@ -50,7 +50,7 @@
 				
 				<tr>
 					<td>{{$poliza->cant_Polizas}}</td>
-					<td>{{$poliza->Codigo_Poliza}}</td>
+					<td>{{$poliza->Codigo_Contrato}}</td>
 					<td>USD${{$poliza->Nombre_Contrato}}</td>
 					<td>{{$poliza->administrador}}</td>
 					<td>{{$poliza->Codigo_Poliza}}</td>

@@ -6,13 +6,13 @@
 	@endsection
 
 	@section( "cuerpo" )
-		<h1 class="mt-5 shadow p-3 mb-5 bg-white rounded text-danger">Consulta Información de Polizas</h1>
+		<h1 class="mt-5 shadow p-3 mb-5 bg-white rounded text-danger">Consulta Infor___mación de Polizas</h1>
 		@include('poliza.messages')
 		
 		<ul class="nav justify-content-end">
 		  <li class="nav-item">
 		      <a class="btn btn-outline-danger" href="poliza/create">Nuevo</a>
-		      <!--<a class="btn btn-outline-success" href="polizas/export/">Exporta Excel</a> --!>
+		      <a class="btn btn-outline-success" href="polizas/export/">Exporta Excel</a> 
 		      <a class="btn btn-outline-success" href="polizas/grafic/">Grafica</a>
 		    </li>
 		</ul>
@@ -35,12 +35,12 @@
 					<td>Nombre_Contrato</td>
 					<td>Estado</td>
 					<td>Renovacion</td>
-					<td>Vigecia_Hasta</td>
-					<td>Dias_Restantes</td>
+				</tr>
 					
 			</thead>
 			<tbody>
 				@foreach($polizas as $poliza)
+				
 				<tr>
 					<td>
 						<a class="btn btn-outline-danger "  role="button"><i class="far fa-edit"></i></a>
@@ -51,13 +51,15 @@
 					<td>{{$poliza->Codigo_Poliza}}</td>
 					<td>USD${{$poliza->Valor_Poliza}}</td>
 					<td>{{$poliza->Tipo_Poliza}}</td>
+					<td>{{$poliza->Vigencia_Desde}}</td>
+					<td>{{$poliza->Plazo}}</td>
+					<td>{{$poliza->observaciones}}</td>
+					<td>{{$poliza->Razon_Social}}</td>
+					<td>{{$poliza->afianzado}}</td>
 					<td>{{$poliza->Codigo_Contrato}}</td>
 					<td>{{$poliza->Nombre_Contrato}}</td>
-					<td>{{$poliza->administrador}}</td>
-					<td>{{$poliza->afianzado}}</td>
-					<td>{{$poliza->Razon_Social}}</td>
-					
-					
+					<td>{{$poliza->Estado}}</td>
+					<td>{{$poliza->Renovacion}}</td>
 				</tr>
 				@endforeach
 				</tr>
@@ -69,18 +71,18 @@
 					<td>Codigo_Poliza</td>
 					<td>Valor_Poliza</td>
 					<td>Tipo_Poliza</td>
-					<td>Vigencia_Desde</td>
+					 <td>Vigencia__Desde</td> 
 					<td>Plazo</td>
+					<td>Observaciones</td>
 					<td>Aseguradora</td>
-					<td>Afianzado</td>
 					<td>Codigo_Contrato</td>
 					<td>Nombre_Contrato</td>
+					<td>Aseguradora</td>
+					<td>Afianzado</td>
 					<td>Estado</td>
 					<td>Renovacion</td>
 					<td>Vigecia_Hasta</td>
 					<td>Dias_Restantes</td>
-					
-					
 				</tr>
 
 			</tfoot>
