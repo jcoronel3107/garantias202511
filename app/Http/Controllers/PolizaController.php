@@ -66,6 +66,7 @@ class PolizaController extends Controller
                 'polizas.Renovacion'
                 )
                 ->where("administrador",'LIKE','%'.$query.'%')
+                ->where('polizas.Estado', '=','1')
                 ->groupBy(
                     'polizas.Codigo_Poliza' ,
                 'polizas.Valor_Poliza',
