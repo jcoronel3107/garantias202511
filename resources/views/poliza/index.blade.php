@@ -76,14 +76,13 @@
 					<td>Codigo_Poliza</td>
 					<td>Valor_Poliza</td>
 					<td>Tipo_Poliza</td>
-					 <td>Vigencia__Desde</td> 
+					 <td>Vigencia_Desde</td> 
 					<td>Plazo</td>
 					<td>Observaciones</td>
 					<td>Aseguradora</td>
+					<td>Afianzado</td>
 					<td>Codigo_Contrato</td>
 					<td>Nombre_Contrato</td>
-					<td>Aseguradora</td>
-					<td>Afianzado</td>
 					<td>Estado</td>
 					<td>Renovacion</td>
 					<td>Vigecia_Hasta</td>
