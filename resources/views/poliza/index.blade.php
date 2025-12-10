@@ -6,7 +6,7 @@
 	@endsection
 
 	@section( "cuerpo" )
-		<h1 class="mt-5 shadow p-3 mb-5 bg-white rounded text-danger">Consulta Información de Polizas</h1>
+		<h1 class="mt-5 shadow p-3 mb-5 bg-white rounded text-danger">Consulta Información_____ de Polizas</h1>
 		@include('poliza.messages')
 		
 		<ul class="nav justify-content-end">
@@ -22,6 +22,7 @@
 			<thead>
 				<tr class="table-primary">
 					<td>Opciones</td>
+					
 					<td>Cant_Polizas</td>
 					<td>Codigo_Poliza</td>
 					<td>Valor_Poliza</td>
@@ -35,6 +36,8 @@
 					<td>Nombre_Contrato</td>
 					<td>Estado</td>
 					<td>Renovacion</td>
+					<td>Vigecia_Hasta</td>
+					<td>Dias_Restantes</td>
 				</tr>
 					
 			</thead>
@@ -43,9 +46,9 @@
 				
 				<tr>
 					<td>
-						<a class="btn btn-outline-danger "  role="button"><i class="far fa-edit"></i></a>
+						<a class="btn btn-outline-danger " href="{{route('poliza.edit',$poliza->id)}}"   role="button"><i class="far fa-edit"></i></a>
 
-						<a class="btn btn-outline-danger"  role="button"><i class="fa fa-paper-plane" aria-hidden="true"></i></a>-
+						<a class="btn btn-outline-danger"role="button"><i class="fa fa-paper-plane" aria-hidden="true"></i></a>-
 					</td>
 					<td>{{$poliza->cant_Polizas}}</td>
 					<td>{{$poliza->Codigo_Poliza}}</td>

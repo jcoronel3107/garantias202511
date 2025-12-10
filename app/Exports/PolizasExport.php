@@ -24,12 +24,14 @@ class PolizasExport implements FromCollection, WithHeadings,ShouldAutoSize
             'Plazo',
             'Observaciones',
             'Aseguradora',
+            'Afianzado',
             'Codigo_Contrato',
             'Denominacion_Contrato',
             'Estado',
             'Renovacion',
             'Created_at',
-            'Updated_at'
+            'Fecha_Cierre',
+            'cant_Polizas'
         ];
     }
 
@@ -46,31 +48,32 @@ class PolizasExport implements FromCollection, WithHeadings,ShouldAutoSize
             'Vigencia_Desde',
             'Plazo',
             'contratos.Observaciones',
-            'aseguradoras.Razon_Social as Razon_Social',
-            'aseguradoras.afianzado as Afianzado',
-            'contratos.Codigo_Contrato as Codigo_Contrato',
-            'contratos.Nombre_Contrato as Denominacion_Contrato',
+            'aseguradoras.Razon_Social',
+            'afianzados.afianzado',
+            'contratos.Codigo_Contrato',
+            'contratos.Nombre_Contrato',
             'polizas.Estado',
             'polizas.Renovacion',
             'polizas.created_at',
+            'polizas.Fecha_Cierre',
              DB::raw('count(polizas.id) as cant_Polizas'),)
-        ->where('polizas.Estado', '=','1')
-        
             ->groupBy(
             'Codigo_Poliza',
             'Valor_Poliza',
             'Tipo_Poliza',
             'Vigencia_Desde',
             'Plazo',
+            'polizas.Fecha_Cierre',
             'contratos.Observaciones',
-            'aseguradoras.Razon_Social as Razon_Social',
-            'contratos.Codigo_Contrato as Codigo_Contrato',
-            'contratos.Nombre_Contrato as Denominacion_Contrato',
+            'aseguradoras.Razon_Social',
+            'afianzados.afianzado',
+            'contratos.Codigo_Contrato',
+            'contratos.Nombre_Contrato',
             'polizas.Estado',
             'polizas.Renovacion',
-            'polizas.created_at',)
+            'polizas.created_at')
         ->get();
-        echo $polizas;
+    
         return $polizas;
     }
 }

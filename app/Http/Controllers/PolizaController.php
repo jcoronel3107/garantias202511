@@ -50,7 +50,8 @@ class PolizaController extends Controller
                 ->join('aseguradoras', 'polizas.aseguradora_id', '=', 'aseguradoras.id')
                 ->join('contratos','polizas.contrato_id','=','contratos.id')
                 ->join('afianzados','contratos.afianzado_id','=','afianzados.id')
-                ->select(DB::raw('count(polizas.id) as cant_Polizas'),
+                ->select(
+                'polizas.id',
                 'polizas.Codigo_Poliza' ,
                 'polizas.Valor_Poliza',
                 'polizas.Tipo_Poliza',
@@ -63,16 +64,20 @@ class PolizaController extends Controller
                 'afianzados.afianzado',
              	'aseguradoras.Razon_Social',
                 'polizas.Estado',
-                'polizas.Renovacion'
-                )
+                'polizas.Renovacion',
+                DB::raw('count(polizas.id) as cant_Polizas'),
+                DB::raw('adddate(Vigencia_Desde, Plazo) as Vigecia_Hasta'),
+                DB::raw('DATEDIFF(adddate(Vigencia_Desde, Plazo), CURDATE()) as Dias_Restantes'))
                 ->where("administrador",'LIKE','%'.$query.'%')
-                ->where('polizas.Estado', '=','1')
+               
                 ->groupBy(
+                    'polizas.id',
                     'polizas.Codigo_Poliza' ,
                 'polizas.Valor_Poliza',
                 'polizas.Tipo_Poliza',
                 'polizas.Vigencia_Desde',
                 'polizas.Plazo',
+                'polizas.Fecha_Cierre',
                 'contratos.observaciones',
                 'contratos.Codigo_Contrato',
                 'contratos.Nombre_Contrato',
