@@ -22,7 +22,7 @@
 			<thead>
 				<tr class="table-primary">
 					<td>Opciones</td>
-					
+
 					<td>Cant_Polizas</td>
 					<td>Codigo_Poliza</td>
 					<td>Valor_Poliza</td>
@@ -63,6 +63,8 @@
 					<td>{{$poliza->Nombre_Contrato}}</td>
 					<td>{{$poliza->Estado}}</td>
 					<td>{{$poliza->Renovacion}}</td>
+					<td>{{$poliza->Vigecia_Hasta}}</td>
+					<td>{{$poliza->Dias_Restantes}}</td>
 				</tr>
 				@endforeach
 				</tr>
