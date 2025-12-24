@@ -68,11 +68,11 @@ class PolizaController extends Controller
                 DB::raw('count(polizas.id) as cant_Polizas'),
                 DB::raw('adddate(Vigencia_Desde, Plazo) as Vigecia_Hasta'),
                 DB::raw('DATEDIFF(adddate(Vigencia_Desde, Plazo), CURDATE()) as Dias_Restantes'))
-                ->where("administrador",'LIKE','%'.$query.'%')
-               
+                ->where("Codigo_Poliza",'LIKE','%'.$query.'%')
+                ->where('polizas.Estado', '=','1')
                 ->groupBy(
                     'polizas.id',
-                    'polizas.Codigo_Poliza' ,
+                    'polizas.Codigo_Poliza',
                 'polizas.Valor_Poliza',
                 'polizas.Tipo_Poliza',
                 'polizas.Vigencia_Desde',
@@ -87,7 +87,7 @@ class PolizaController extends Controller
                 'polizas.Estado',
                 'polizas.Renovacion')
                 ->OrderBy('Codigo_Poliza','desc')
-                ->paginate(30);
+                ->paginate(15);
             return view( "/poliza.index", compact( "polizas","query" ) );
         }
         

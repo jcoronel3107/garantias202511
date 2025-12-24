@@ -6,7 +6,7 @@
 	@endsection
 
 	@section( "cuerpo" )
-		<h1 class="mt-5 shadow p-3 mb-5 bg-white rounded text-danger">Consulta Información_____ de Polizas</h1>
+		<h1 class="mt-5 shadow p-3 mb-5 bg-white rounded text-danger">Consulta Información de Polizas Vigentes</h1>
 		@include('poliza.messages')
 		
 		<ul class="nav justify-content-end">
@@ -22,12 +22,11 @@
 			<thead>
 				<tr class="table-primary">
 					<td>Opciones</td>
-
 					<td>Cant_Polizas</td>
-					<td>Codigo_Poliza</td>
+					<td>Codigo_Poliza....-</td>
 					<td>Valor_Poliza</td>
 					<td>Tipo_Poliza</td>
-					 <td>Vigencia_Desde</td> 
+					<td>Vigencia_Desde</td> 
 					<td>Plazo</td>
 					<td>Observaciones</td>
 					<td>Aseguradora</td>
@@ -76,7 +75,7 @@
 					<td>Codigo_Poliza</td>
 					<td>Valor_Poliza</td>
 					<td>Tipo_Poliza</td>
-					 <td>Vigencia_Desde</td> 
+					<td>Vigencia_Desde</td> 
 					<td>Plazo</td>
 					<td>Observaciones</td>
 					<td>Aseguradora</td>
@@ -88,7 +87,6 @@
 					<td>Vigecia_Hasta</td>
 					<td>Dias_Restantes</td>
 				</tr>
-
 			</tfoot>
 		</table>
 		{{ $polizas -> appends(['searchText' => $query]) -> links() }}
