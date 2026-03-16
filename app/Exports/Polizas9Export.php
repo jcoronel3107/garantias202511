@@ -43,7 +43,7 @@ class Polizas9Export implements FromQuery, WithHeadings,ShouldAutoSize
                  DB::raw('adddate(polizas.Vigencia_Desde, polizas.Plazo) as Vigecia_Hasta'),
                  DB::raw('DATEDIFF(adddate(polizas.Vigencia_Desde, polizas.Plazo), CURDATE()) as Dias_Restantes')
                 )
-        ->where('polizas.Estado', '=','1')
+        /*->where('polizas.Estado', '=','1')*/
         ->where("Nombre_Contrato",'LIKE','%'.$this->query.'%')
         ->orderBy("Nombre_Contrato");
     }
